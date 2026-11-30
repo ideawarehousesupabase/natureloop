@@ -1,0 +1,4 @@
+habitatType,ukHabCode,measurementValue,condition,strategicSignificance,intervention,targetUkHabCode,targetCondition,observations
+Grassland,g4,3.2,Poor,Low,enhance,g3c,Moderate,Heavily grazed sward
+Hedgerow,h2a-native,0.45,Moderate,Low,retain,,,Gappy in places
+Watercourse,r2-ditch,0.8,Good,Medium,retain,,,Water vole signs

@@ -1,0 +1,148 @@
+{
+  "version": "1.0.0",
+  "source": "Indicative ecological requirements compiled for the NatureLoop rule-based feasibility engine. Thresholds are simplified planning heuristics, not survey standards. VERIFY with species experts before client use.",
+  "verified": false,
+  "regions": [
+    "South West", "South East", "London", "East of England", "East Midlands", "West Midlands",
+    "Yorkshire and the Humber", "North West", "North East", "Wales", "Scotland"
+  ],
+  "conflictFactors": {
+    "majorRoads": "Major roads within or next to the site",
+    "predators": "Known predator pressure (e.g. American mink, foxes)",
+    "intensiveAgriculture": "Intensive agriculture / pesticide use nearby",
+    "floodRisk": "Flood risk to key habitat",
+    "infrastructure": "Infrastructure that could be affected (drains, culverts, crops)",
+    "gameRearing": "Game bird rearing nearby",
+    "publicAccess": "High public access / disturbance",
+    "fishInPonds": "Fish stocked in ponds"
+  },
+  "species": [
+    {
+      "id": "black-veined-white",
+      "commonName": "Black-veined white butterfly",
+      "scientificName": "Aporia crataegi",
+      "status": "Extinct in Britain since the 1920s; reintroduction would be a conservation translocation.",
+      "licenceRequired": true,
+      "licenceNote": "Release of a species no longer ordinarily resident needs Natural England consent (Wildlife and Countryside Act 1981, s14) and should follow the Reintroductions and Conservation Translocations Code.",
+      "dispersalKm": 2,
+      "requirements": [
+        { "label": "Hawthorn / blackthorn scrub (larval food plants)", "codes": ["h3h", "h3d"], "module": "area", "minAmount": 2, "weight": 3 },
+        { "label": "Hedgerows with hawthorn / blackthorn", "broadHabitats": ["Hedgerow"], "module": "hedgerow", "minAmount": 1, "weight": 2 },
+        { "label": "Flower-rich grassland (nectar)", "codes": ["g3c", "g3a", "g2a", "c1a"], "module": "area", "minAmount": 3, "weight": 2 }
+      ],
+      "climate": { "suitable": ["South East", "South West", "East of England", "London"], "marginal": ["East Midlands", "West Midlands", "Wales"] },
+      "conflicts": { "intensiveAgriculture": 3, "publicAccess": 1 }
+    },
+    {
+      "id": "water-vole",
+      "commonName": "Water vole",
+      "scientificName": "Arvicola amphibius",
+      "status": "Fully protected under Schedule 5 of the Wildlife and Countryside Act 1981.",
+      "licenceRequired": true,
+      "licenceNote": "Trapping, translocation and release need a Natural England licence.",
+      "dispersalKm": 2,
+      "requirements": [
+        { "label": "Slow-flowing watercourses or ditches", "codes": ["r2-ditch", "r2-other", "r2-canal"], "module": "watercourse", "minAmount": 1, "weight": 4 },
+        { "label": "Reedbed, fen or marsh margins", "broadHabitats": ["Wetland"], "module": "area", "minAmount": 0.5, "weight": 2 },
+        { "label": "Tall riparian grassland", "codes": ["g3c", "g3a"], "module": "area", "minAmount": 1, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South West", "South East", "East of England", "East Midlands", "West Midlands", "Yorkshire and the Humber", "North West", "North East", "Wales"], "marginal": ["Scotland", "London"] },
+      "conflicts": { "predators": 4, "floodRisk": 2, "intensiveAgriculture": 1 }
+    },
+    {
+      "id": "barn-owl",
+      "commonName": "Barn owl",
+      "scientificName": "Tyto alba",
+      "status": "Schedule 1 bird — protected from disturbance when nesting.",
+      "licenceRequired": false,
+      "licenceNote": "No licence needed to create habitat or put up nest boxes; nest monitoring needs a Schedule 1 disturbance licence.",
+      "dispersalKm": 10,
+      "requirements": [
+        { "label": "Rough tussocky grassland (vole habitat)", "codes": ["g3c", "g4", "g3a", "g1a"], "module": "area", "minAmount": 10, "weight": 4 },
+        { "label": "Field margins and edge habitat", "codes": ["c1a", "h3h"], "module": "area", "minAmount": 1, "weight": 1 },
+        { "label": "Hedgerows for hunting corridors", "broadHabitats": ["Hedgerow"], "module": "hedgerow", "minAmount": 2, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South West", "South East", "East of England", "East Midlands", "West Midlands", "Yorkshire and the Humber", "North West", "North East", "Wales"], "marginal": ["Scotland", "London"] },
+      "conflicts": { "majorRoads": 4, "intensiveAgriculture": 2 }
+    },
+    {
+      "id": "eurasian-beaver",
+      "commonName": "Eurasian beaver",
+      "scientificName": "Castor fiber",
+      "status": "European Protected Species in England since 2022.",
+      "licenceRequired": true,
+      "licenceNote": "Wild release needs a Natural England licence and a management plan agreed with affected landowners.",
+      "dispersalKm": 15,
+      "requirements": [
+        { "label": "Rivers, streams or ditches", "codes": ["r2-other", "r2-priority", "r2-ditch"], "module": "watercourse", "minAmount": 2, "weight": 4 },
+        { "label": "Riparian / wet woodland (food and building material)", "codes": ["w1d", "w1g", "w1f", "w1h"], "module": "area", "minAmount": 3, "weight": 3 },
+        { "label": "Wetland", "broadHabitats": ["Wetland"], "module": "area", "minAmount": 1, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South West", "South East", "East of England", "East Midlands", "West Midlands", "Yorkshire and the Humber", "North West", "North East", "Wales", "Scotland"], "marginal": ["London"] },
+      "conflicts": { "infrastructure": 4, "intensiveAgriculture": 2, "floodRisk": 1 }
+    },
+    {
+      "id": "pine-marten",
+      "commonName": "Pine marten",
+      "scientificName": "Martes martes",
+      "status": "Schedule 5 species; rare in England and Wales.",
+      "licenceRequired": true,
+      "licenceNote": "Translocation needs a Natural England licence and should follow the Reintroductions Code.",
+      "dispersalKm": 20,
+      "requirements": [
+        { "label": "Large blocks of broadleaved or mixed woodland", "codes": ["w1f", "w1g", "w1h", "w1d", "w2c"], "module": "area", "minAmount": 50, "weight": 5 },
+        { "label": "Scrub cover and woodland edge", "codes": ["h3h"], "module": "area", "minAmount": 2, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South West", "Wales", "North West", "North East", "Scotland", "West Midlands"], "marginal": ["Yorkshire and the Humber", "East Midlands", "South East"] },
+      "conflicts": { "majorRoads": 3, "gameRearing": 3 }
+    },
+    {
+      "id": "great-crested-newt",
+      "commonName": "Great crested newt",
+      "scientificName": "Triturus cristatus",
+      "status": "European Protected Species.",
+      "licenceRequired": true,
+      "licenceNote": "Surveys, translocation and pond works affecting newts need a Natural England licence (or District Level Licensing).",
+      "dispersalKm": 0.5,
+      "requirements": [
+        { "label": "Ponds", "codes": ["r1-pond", "r1-pond-priority"], "module": "area", "minAmount": 0.05, "weight": 4 },
+        { "label": "Terrestrial grassland, scrub or woodland near ponds", "broadHabitats": ["Grassland", "Heathland and shrub", "Woodland and forest"], "module": "area", "minAmount": 2, "weight": 2 },
+        { "label": "Hedgerow corridors", "broadHabitats": ["Hedgerow"], "module": "hedgerow", "minAmount": 0.5, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South West", "South East", "East of England", "East Midlands", "West Midlands", "Yorkshire and the Humber", "North West", "North East", "Wales", "London"], "marginal": ["Scotland"] },
+      "conflicts": { "fishInPonds": 4, "majorRoads": 2 }
+    },
+    {
+      "id": "hazel-dormouse",
+      "commonName": "Hazel dormouse",
+      "scientificName": "Muscardinus avellanarius",
+      "status": "European Protected Species; declining.",
+      "licenceRequired": true,
+      "licenceNote": "Reintroduction and handling need a Natural England licence.",
+      "dispersalKm": 1,
+      "requirements": [
+        { "label": "Broadleaved woodland with understorey", "codes": ["w1f", "w1g", "w1h"], "module": "area", "minAmount": 20, "weight": 3 },
+        { "label": "Species-rich hedgerows connecting woodland", "codes": ["h2a-species-rich", "h2a-species-rich-trees", "h2a-species-rich-trees-bank", "h2a-native-trees"], "module": "hedgerow", "minAmount": 2, "weight": 3 },
+        { "label": "Scrub", "codes": ["h3h", "h3d"], "module": "area", "minAmount": 1, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South West", "South East", "East of England", "Wales"], "marginal": ["East Midlands", "West Midlands", "North West", "London"] },
+      "conflicts": { "majorRoads": 2, "publicAccess": 1 }
+    },
+    {
+      "id": "white-stork",
+      "commonName": "White stork",
+      "scientificName": "Ciconia ciconia",
+      "status": "Former breeding species; reintroduction trials under way in southern England.",
+      "licenceRequired": true,
+      "licenceNote": "Release of birds needs Natural England licensing and a project plan aligned with the Reintroductions Code.",
+      "dispersalKm": 50,
+      "requirements": [
+        { "label": "Wet grassland and wetland for feeding", "broadHabitats": ["Wetland", "Grassland"], "module": "area", "minAmount": 30, "weight": 4 },
+        { "label": "Watercourses and ditches", "broadHabitats": ["Rivers and streams"], "module": "watercourse", "minAmount": 1, "weight": 2 },
+        { "label": "Mature trees for nesting", "codes": ["w1f", "w1g", "w1h"], "module": "area", "minAmount": 2, "weight": 1 }
+      ],
+      "climate": { "suitable": ["South East", "East of England", "South West"], "marginal": ["London", "East Midlands", "West Midlands"] },
+      "conflicts": { "infrastructure": 2, "intensiveAgriculture": 2, "publicAccess": 1 }
+    }
+  ]
+}

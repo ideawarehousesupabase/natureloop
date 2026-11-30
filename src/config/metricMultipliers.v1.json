@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "source": "Structure follows the Defra Statutory Biodiversity Metric (2024). VERIFY every value against the current Defra user guide and calculation tool before production use.",
+  "verified": false,
+  "distinctivenessScores": {
+    "Very High": 8,
+    "High": 6,
+    "Medium": 4,
+    "Low": 2,
+    "Very Low": 0
+  },
+  "conditionScores": {
+    "Good": 3,
+    "Fairly Good": 2.5,
+    "Moderate": 2,
+    "Fairly Poor": 1.5,
+    "Poor": 1,
+    "N/A": 1
+  },
+  "strategicSignificance": {
+    "High": 1.15,
+    "Medium": 1.1,
+    "Low": 1.0
+  },
+  "difficultyMultipliers": {
+    "Low": 1.0,
+    "Medium": 0.67,
+    "High": 0.33,
+    "Very High": 0.1
+  },
+  "temporalDiscountRate": 0.035,
+  "spatialRisk": {
+    "same": 1.0,
+    "neighbouring": 0.75,
+    "beyond": 0.5
+  },
+  "netGainTargetPercent": 10
+}

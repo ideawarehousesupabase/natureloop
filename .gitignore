@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+
+# Firebase emulator / debug logs
+firebase-debug.log
+firestore-debug.log
+.firebase/
